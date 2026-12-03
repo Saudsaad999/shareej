@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>جمعية غدق لسقيا الماء — نظام حجز ومواعيد الصهاريج</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
   <script>
+    // Configure Tailwind font family for clean Arabic typography
     tailwind.config = {
       theme: {
         extend: {
@@ -70,7 +72,7 @@
         </div>
       </div>
 
-      <!-- Navigation Switcher (3 Interfaces) -->
+      <!-- التنقل الفوري بين الصفحات الثلاث -->
       <nav class="flex items-center gap-1.5 sm:gap-2 shrink-0" aria-label="التنقل الرئيسي">
         <button
           type="button"
@@ -104,15 +106,15 @@
     </div>
   </header>
 
-  <!-- ==================== MAIN CONTENT ==================== -->
+  <!-- ==================== المحتوى الرئيسي ==================== -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
 
     <!-- ===================================================================== -->
-    <!-- الواجهة الأولى: صفحة الطلب (للعميل - الواجهة الافتراضية)             -->
+    <!-- 1. صفحة الطلب (الافتراضية للعميل)                                   -->
     <!-- ===================================================================== -->
     <section id="page-order" class="max-w-4xl mx-auto space-y-5">
 
-      <!-- Mode Switcher: حجز صهريج جديد | تجديد موعد سابق -->
+      <!-- تبديل وضع الطلب: حجز صهريج جديد / تجديد موعد سابق -->
       <div class="bg-white rounded-2xl border border-slate-200 p-2 shadow-2xs grid grid-cols-2 gap-2">
         <button
           type="button"
@@ -132,12 +134,12 @@
         </button>
       </div>
 
-      <!-- Renew Lookup Panel -->
+      <!-- لوحة البحث عن موعد سابق للتجديد -->
       <div id="client-renew-panel" class="hidden bg-white rounded-2xl border border-sky-200 p-5 sm:p-6 shadow-2xs space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
             <h2 class="text-base font-extrabold text-slate-900">تجديد موعد سابق — جمعية غدق لسقيا الماء</h2>
-            <p class="text-xs text-slate-500">ابحث برقم الحجز (مثل GH-101) أو رقم الجوال لاسترجاع بياناتك واختيار تاريخ وفترة جديدة متاحة</p>
+            <p class="text-xs text-slate-500">ابحث برقم الحجز (مثل GH-101) أو رقم الجوال لاسترجاع بياناتك واختيار موعد جديد متاح</p>
           </div>
           <span class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 border border-sky-200 text-xs font-bold">صهريج 24 ألف طن — 100 ر.س</span>
         </div>
@@ -222,12 +224,12 @@
                   <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
                   <circle cx="12" cy="10" r="3"/>
                 </svg>
-                <span>تحديد موقعي GPS تلقائياً</span>
+                <span>تحديد الموقع GPS تلقائياً</span>
               </button>
             </div>
           </div>
 
-          <!-- House Photo Upload Section -->
+          <!-- رفع صورة المنزل / بوابة التفريغ -->
           <div class="sm:col-span-2 rounded-2xl border border-amber-200 bg-amber-50/50 p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -282,13 +284,13 @@
           </div>
         </div>
 
-        <!-- Live Availability Counter Banner -->
+        <!-- شريط السعة اليومية المباشر -->
         <div id="order-daily-summary-banner" class="rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-xs flex items-center justify-between gap-2">
-          <span id="order-daily-summary-text" class="font-bold text-emerald-950">متاح 1 من أصل 4 مواعيد</span>
-          <span id="order-daily-summary-pill" class="px-3 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-extrabold">متاح 1/4</span>
+          <span id="order-daily-summary-text" class="font-bold text-emerald-950">متاح من أصل 4 مواعيد</span>
+          <span id="order-daily-summary-pill" class="px-3 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-extrabold">متاح /4</span>
         </div>
 
-        <!-- 4 Daily Time Slots Grid -->
+        <!-- شبكة الفترات الأربع اليومية -->
         <div class="space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span class="font-extrabold text-slate-800">الفترات الأربع اليومية:</span>
@@ -308,7 +310,7 @@
           <span class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">صهريج ماء 24 ألف طن — 100 ر.س</span>
         </div>
 
-        <!-- Bank IBANs Card (IBAN Only - No separate account numbers) -->
+        <!-- بطاقة الآيبان البنكي للجمعية (آيبان الراجحي وآيبان البلاد فقط) -->
         <div class="bg-[#08172e] text-white rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-xs">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5 text-xs">
             <span class="text-sky-300 font-extrabold">حسابات التحويل البنكي — جمعية غدق لسقيا الماء</span>
@@ -316,7 +318,7 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-            <!-- IBAN 1: Al Rajhi -->
+            <!-- آيبان مصرف الراجحي -->
             <div class="rounded-xl bg-white/5 border border-white/10 p-3.5 flex flex-col justify-between gap-2.5">
               <div>
                 <span class="text-[11px] text-sky-300 font-bold block">الآيبان الأول — مصرف الراجحي</span>
@@ -333,10 +335,10 @@
               </button>
             </div>
 
-            <!-- IBAN 2: Al Bilad -->
+            <!-- آيبان بنك البلاد -->
             <div class="rounded-xl bg-white/5 border border-white/10 p-3.5 flex flex-col justify-between gap-2.5">
               <div>
-                <span class="text-[11px] text-sky-300 font-bold block">الآيبان الثاني — بنك الانماء</span>
+                <span class="text-[11px] text-sky-300 font-bold block">الآيبان الثاني — بنك البلاد</span>
                 <p dir="ltr" class="font-mono text-xs sm:text-sm text-emerald-400 font-extrabold tracking-wide select-all mt-1 text-right">
                   SA7305000068206481558000
                 </p>
@@ -346,7 +348,7 @@
                 onclick="copyIbanValue('SA7305000068206481558000', 'copy-iban-2-label')"
                 class="w-full py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-extrabold transition cursor-pointer text-center"
               >
-                <span id="copy-iban-2-label">نسخ آيبان بنك الانماء</span>
+                <span id="copy-iban-2-label">نسخ آيبان بنك البلاد</span>
               </button>
             </div>
           </div>
@@ -359,7 +361,7 @@
           </div>
         </div>
 
-        <!-- Receipt Image Upload + Smart Auto Reading -->
+        <!-- رفع الإيصال وقراءة بياناته -->
         <div class="space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <div>
@@ -372,19 +374,19 @@
             </div>
 
             <div>
-              <label for="order-transfer-bank" class="block font-bold text-slate-700 mb-1.5">البنك المحول إليه (القراءة الذكية)</label>
+              <label for="order-transfer-bank" class="block font-bold text-slate-700 mb-1.5">البنك المحول إليه</label>
               <select
                 id="order-transfer-bank"
                 onchange="refreshLiveReceiptCard()"
                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white font-bold text-slate-800 focus:border-sky-600 focus:outline-none"
               >
                 <option value="مصرف الراجحي" selected>مصرف الراجحي (SA0480000498608010770773)</option>
-                <option value="بنك الانماء">بنك الانماء (SA7305000068206481558000)</option>
+                <option value="بنك البلاد">بنك البلاد (SA7305000068206481558000)</option>
               </select>
             </div>
           </div>
 
-          <!-- Smart Receipt Extraction Card -->
+          <!-- ملخص بيانات الإيصال -->
           <div class="rounded-2xl border border-indigo-200 bg-indigo-50/45 p-4 space-y-3 text-xs">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="font-extrabold text-indigo-950">بيانات الإيصال المستخرجة تلقائياً</span>
@@ -418,7 +420,7 @@
           </div>
         </div>
 
-        <!-- Primary Submit Button -->
+        <!-- زر إرسال الطلب -->
         <button
           type="button"
           id="btn-submit-client-order"
@@ -429,7 +431,7 @@
         </button>
       </div>
 
-      <!-- Inline Confirmation Card (Displayed after submitting order) -->
+      <!-- بطاقة تأكيد الحجز الفورية بعد الإرسال -->
       <div id="order-inline-confirmation-card" class="hidden bg-white rounded-2xl border-2 border-emerald-500 p-5 sm:p-6 shadow-md space-y-4 text-xs">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 pb-3">
           <div>
@@ -457,21 +459,21 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- الواجهة الثانية: لوحة الإدارة (بدون أي إعدادات ربط تقنية أو API)      -->
+    <!-- 2. لوحة الإدارة (صهاريج الخدمات — بدون إعدادات ربط خارجية)         -->
     <!-- ===================================================================== -->
     <section id="page-admin" class="hidden space-y-5">
 
-      <!-- Top Admin Bar -->
+      <!-- الشريط العلوي للوحة الإدارة -->
       <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h1 class="text-base sm:text-lg font-extrabold text-slate-900">لوحة الإدارة — جمعية غدق لسقيا الماء</h1>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900">لوحة الإدارة — صهاريج جمعية غدق لسقيا الماء</h1>
           <p class="text-xs text-slate-500 mt-0.5">
             الرقم المعتمد للإدارة: <span dir="ltr" class="font-mono font-bold text-emerald-700">0550444778</span> • صهريج 24 ألف طن (100 ر.س) • الحد اليومي: 4 مواعيد
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2 text-xs">
-          <!-- Prominent Driver Dispatch Action Button -->
+          <!-- أيقونة إرسال الطلبات اليومية للمندوب -->
           <button
             type="button"
             onclick="openDriverDispatchModal()"
@@ -498,12 +500,12 @@
         </div>
       </div>
 
-      <!-- 4 Quick Stats Cards -->
+      <!-- 4 بطاقات مؤشرات الأداء للصهاريج -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs">
           <p class="text-[11px] font-bold text-slate-500">إجمالي الطلبات</p>
-          <p id="kpi-total-orders" class="text-xl font-extrabold text-slate-900 mt-1">3</p>
-          <p class="text-[11px] text-slate-400 mt-0.5">كافة السجلات المسجلة</p>
+          <p id="kpi-total-orders" class="text-xl font-extrabold text-slate-900 mt-1">4</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">صهاريج 24 ألف طن</p>
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs">
@@ -519,13 +521,13 @@
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs">
-          <p class="text-[11px] font-bold text-slate-500">الطلبات المكتملة</p>
-          <p id="kpi-completed-count" class="text-xl font-extrabold text-emerald-700 mt-1">1</p>
-          <p class="text-[11px] text-slate-400 mt-0.5">تم التوصيل والتفريغ</p>
+          <p class="text-[11px] font-bold text-slate-500">إيرادات اليوم (ر.س)</p>
+          <p id="kpi-today-revenue" class="text-xl font-extrabold text-emerald-700 mt-1">300 ر.س</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">100 ر.س لكل صهريج</p>
         </div>
       </div>
 
-      <!-- 4 Admin Tabs (Clean - No API/Integration settings) -->
+      <!-- تبويبات لوحة الإدارة -->
       <div class="bg-white rounded-2xl border border-slate-200 p-2 shadow-2xs flex flex-wrap gap-1.5">
         <button type="button" onclick="switchAdminTab('receipts')" data-admintab="receipts" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white cursor-pointer">
           1. مراجعة الإيصالات والاعتماد
@@ -539,9 +541,12 @@
         <button type="button" onclick="switchAdminTab('templates')" data-admintab="templates" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
           4. قوالب رسائل الواتساب الجاهزة (قابلة للتعديل)
         </button>
+        <button type="button" onclick="switchAdminTab('reports')" data-admintab="reports" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 cursor-pointer">
+          5. التقارير اليومية (Excel)
+        </button>
       </div>
 
-      <!-- ADMIN TAB 1: مراجعة الإيصالات والاعتماد -->
+      <!-- تبويب 1: مراجعة الإيصالات وصور المنازل والاعتماد -->
       <div id="admin-tab-receipts" class="admin-tab-panel bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
@@ -574,7 +579,7 @@
         </div>
       </div>
 
-      <!-- ADMIN TAB 2: الجدول اليومي (4 فترات) -->
+      <!-- تبويب 2: الجدول اليومي (4 فترات) -->
       <div id="admin-tab-planner" class="admin-tab-panel hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
           <div>
@@ -590,7 +595,7 @@
         <div id="admin-planner-slots" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
       </div>
 
-      <!-- ADMIN TAB 3: التذكيرات التلقائية -->
+      <!-- تبويب 3: التذكيرات التلقائية (قبل بيوم وعند بداية الفترة) -->
       <div id="admin-tab-reminders" class="admin-tab-panel hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
           <div>
@@ -623,12 +628,12 @@
         </div>
       </div>
 
-      <!-- ADMIN TAB 4: قوالب رسائل الواتساب الجاهزة (قابلة للتعديل) -->
+      <!-- تبويب 4: قوالب رسائل الواتساب الجاهزة (قابلة للتعديل) -->
       <div id="admin-tab-templates" class="admin-tab-panel hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
           <div>
             <h2 class="text-sm sm:text-base font-extrabold text-slate-900">قوالب رسائل الواتساب الجاهزة (قابلة للتعديل)</h2>
-            <p class="text-xs text-slate-500">9 قوالب كاملة وقابلة للتعديل والحفظ التلقائي والنسخ واستعادة الافتراضي</p>
+            <p class="text-xs text-slate-500">قوالب كاملة وقابلة للتعديل والحفظ التلقائي والنسخ واستعادة الافتراضي</p>
           </div>
           <button type="button" onclick="resetDefaultTemplates()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-extrabold cursor-pointer self-start sm:self-auto">
             استعادة النصوص الافتراضية
@@ -637,10 +642,96 @@
 
         <div id="admin-wa-templates-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
       </div>
+
+      <!-- تبويب 5: التقارير اليومية لصهاريج الخدمات وتصدير Excel -->
+      <div id="admin-tab-reports" class="admin-tab-panel hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">التقرير اليومي لصهاريج الخدمات — جمعية غدق لسقيا الماء</h2>
+            <p class="text-xs text-slate-500">سعة الصهريج: 24 ألف طن • السعر: 100 ر.س • الحد اليومي: 4 مواعيد عبر 4 فترات</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <input
+              type="date"
+              id="report-filter-date"
+              onchange="renderDailyTankerReport()"
+              class="px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 font-bold text-slate-900"
+            />
+            <select
+              id="report-filter-status"
+              onchange="renderDailyTankerReport()"
+              class="px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 font-bold text-slate-900"
+            >
+              <option value="all" selected>جميع طلبات الصهاريج</option>
+              <option value="active">الفعالة (المؤكدة + بانتظار الاعتماد)</option>
+              <option value="confirmed">المؤكدة</option>
+              <option value="pending_ocr">بانتظار الاعتماد</option>
+              <option value="delivered">تم التوصيل</option>
+            </select>
+            <button
+              type="button"
+              onclick="exportDailyTankerReportToExcel()"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-xs transition cursor-pointer"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>تصدير التقرير إلى Excel (.xlsx)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ملخص التقرير اليومي للصهاريج -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div class="rounded-2xl border border-sky-200 bg-sky-50/60 p-3.5">
+            <span class="text-slate-600 font-bold block">إشغال الصهاريج اليوم</span>
+            <strong id="rep-kpi-tanker-slots" class="text-lg font-extrabold text-sky-950 mt-1 block">0 / 4</strong>
+            <span class="text-[11px] text-slate-500">الحد الأقصى 4 مواعيد يومياً</span>
+          </div>
+
+          <div class="rounded-2xl border border-amber-200 bg-amber-50/60 p-3.5">
+            <span class="text-slate-600 font-bold block">الكمية الإجمالية</span>
+            <strong id="rep-kpi-total-capacity" class="text-lg font-extrabold text-amber-950 mt-1 block">0 طن</strong>
+            <span class="text-[11px] text-slate-500">24 ألف طن لكل صهريج</span>
+          </div>
+
+          <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-3.5">
+            <span class="text-slate-600 font-bold block">الطلبات المنفذة</span>
+            <strong id="rep-kpi-delivered-count" class="text-lg font-extrabold text-emerald-900 mt-1 block">0</strong>
+            <span class="text-[11px] text-slate-500">تم التوصيل والتفريغ</span>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3.5">
+            <span class="text-slate-600 font-bold block">إجمالي الرسوم (ر.س)</span>
+            <strong id="rep-kpi-total-sar" class="text-lg font-extrabold text-slate-900 mt-1 block">0 ر.س</strong>
+            <span class="text-[11px] text-slate-500">100 ر.س لكل صهريج</span>
+          </div>
+        </div>
+
+        <!-- جدول التقرير اليومي للصهاريج -->
+        <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+          <table class="w-full text-right border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-extrabold text-slate-600">
+                <th class="py-3 px-4">رقم الحجز</th>
+                <th class="py-3 px-4">العميل والجوال</th>
+                <th class="py-3 px-4">الموقع / الحي</th>
+                <th class="py-3 px-4">الفترة الزمنية</th>
+                <th class="py-3 px-4">السعة والمبلغ</th>
+                <th class="py-3 px-4">حالة الحجز والتوصيل</th>
+              </tr>
+            </thead>
+            <tbody id="admin-reports-tbody" class="divide-y divide-slate-100 text-xs bg-white"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- الواجهة الثالثة: صفحة المندوب الميدانية                              -->
+    <!-- 3. صفحة المندوب الميدانية                                           -->
     <!-- ===================================================================== -->
     <section id="page-driver" class="hidden space-y-5">
       <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -682,16 +773,16 @@
         </div>
       </div>
 
-      <!-- 4-Slot Summary Strip for Driver -->
+      <!-- شريط الفترات الأربع للمندوب -->
       <div id="driver-page-slot-strip" class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
 
-      <!-- Driver Field Cards Grid -->
+      <!-- بطاقات مهام التوصيل الميدانية -->
       <div id="driver-page-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
   </main>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 1: DRIVER DAILY DISPATCH MODAL (إرسال الطلبات اليومية للمندوب)   -->
+  <!-- نافذة 1: إرسال الطلبات اليومية للمندوب                               -->
   <!-- ===================================================================== -->
   <div id="driver-dispatch-modal" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
     <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-4xl w-full overflow-hidden my-auto">
@@ -716,7 +807,7 @@
           <div class="sm:col-span-4">
             <label class="block font-bold text-slate-700 mb-1">نطاق الطلبات</label>
             <select id="driver-modal-scope" onchange="renderDriverDispatchPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold">
-              <option value="active" selected>جميع الطلبات الفعالة (المؤكدة + قيد المراجعة)</option>
+              <option value="active" selected>جميع الطلبات الفعالة (المؤكدة + بانتظار الاعتماد)</option>
               <option value="confirmed">الطلبات المؤكدة فقط</option>
             </select>
           </div>
@@ -755,7 +846,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 2: ADMIN RECEIPT & HOUSE PHOTO VERIFICATION MODAL               -->
+  <!-- نافذة 2: معاينة الإيصال وصورة المنزل واعتماد الحجز                  -->
   <!-- ===================================================================== -->
   <div id="ocr-verify-modal" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
     <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-5xl w-full overflow-hidden my-auto">
@@ -768,12 +859,12 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x lg:divide-x-reverse divide-slate-200 max-h-[82vh] overflow-y-auto">
-        <!-- Side-by-Side Receipt & House Photo -->
+        <!-- معاينة الإيصال وصورة المنزل -->
         <div class="lg:col-span-6 p-5 bg-slate-100/70 flex flex-col justify-between gap-4">
           <span class="text-xs font-bold text-slate-700">المرفقات: إيصال التحويل البنكي + صورة المنزل</span>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <!-- Receipt Preview -->
+            <!-- صورة الإيصال -->
             <div class="overflow-hidden rounded-2xl border border-slate-300 bg-slate-200/60 p-3 flex flex-col items-center justify-between min-h-[230px]">
               <span class="text-[11px] font-extrabold text-slate-700 mb-2">1. إيصال التحويل البنكي</span>
               <img id="ocr-modal-uploaded-img" alt="صورة الإيصال" class="hidden max-h-48 w-auto rounded-xl shadow-md object-contain" />
@@ -794,7 +885,7 @@
               </div>
             </div>
 
-            <!-- House Photo Preview -->
+            <!-- صورة المنزل -->
             <div class="overflow-hidden rounded-2xl border border-amber-200 bg-amber-50/50 p-3 flex flex-col items-center justify-between min-h-[230px]">
               <span class="text-[11px] font-extrabold text-amber-900 mb-2">2. صورة المنزل / بوابة التفريغ</span>
               <img id="ocr-modal-house-img" alt="صورة المنزل" onclick="openFullHousePhotoModal(modalBookingId)" class="max-h-48 w-full rounded-xl shadow-sm object-cover border border-amber-200 bg-white cursor-pointer" />
@@ -808,7 +899,7 @@
           </div>
         </div>
 
-        <!-- Editable Fields & Approval Actions -->
+        <!-- بيانات التحقق وإجراءات الاعتماد -->
         <div class="lg:col-span-6 p-5 space-y-4">
           <div class="flex items-center justify-between bg-indigo-50/75 border border-indigo-200 rounded-xl p-3 text-xs">
             <span class="font-extrabold text-indigo-950">بيانات التحقق من الحوالة</span>
@@ -851,7 +942,7 @@
               <button type="button" onclick="sendSingleOrderToDriver(modalBookingId)" class="px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold cursor-pointer">
                 إرسال للمندوب
               </button>
-              <button type="button" onclick="approveBookingWithCalendarAndWa()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">
+              <button type="button" onclick="approveBookingWithWa()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">
                 اعتماد وتأكيد الحجز (واتساب العميل)
               </button>
             </div>
@@ -862,7 +953,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 3: FULLSCREEN HOUSE PHOTO LIGHTBOX MODAL                        -->
+  <!-- نافذة 3: تكبير صورة المنزل بالحجم الكامل                             -->
   <!-- ===================================================================== -->
   <div id="fullscreen-photo-modal" onclick="closeFullHousePhotoModal()" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-xs flex items-center justify-center p-4">
     <div onclick="event.stopPropagation()" class="max-w-3xl w-full bg-slate-900 rounded-2xl border border-slate-700 overflow-hidden shadow-2xl">
@@ -876,10 +967,10 @@
     </div>
   </div>
 
-  <!-- Toast Container -->
+  <!-- حاوية الإشعارات المنبثقة -->
   <div id="toast-host" class="fixed bottom-4 left-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-  <!-- ==================== CLEAN SELF-CONTAINED JAVASCRIPT ==================== -->
+  <!-- ==================== السكربت البرمجي المستقل ==================== -->
   <script>
     const DAILY_LIMIT = 4;
     const FIXED_CAPACITY = 'صهريج ماء 24 ألف طن';
@@ -888,8 +979,8 @@
     const OFFICIAL_WA_INTL = '966550444778';
     const IBAN_ALRAJHI = 'SA0480000498608010770773';
     const IBAN_ALBILAD = 'SA7305000068206481558000';
-    const STATE_STORAGE_KEY = 'ghadaq_tanker_system_v2';
-    const CONFIG_STORAGE_KEY = 'ghadaq_tanker_cfg_v2';
+    const STATE_STORAGE_KEY = 'ghadaq_tanker_system_v3';
+    const CONFIG_STORAGE_KEY = 'ghadaq_tanker_cfg_v3';
 
     const FOUR_DAILY_SLOTS = [
       { id: 'SLOT-1', label: 'الفترة 1 (07:00 - 10:00)' },
@@ -898,6 +989,7 @@
       { id: 'SLOT-4', label: 'الفترة 4 (17:30 - 20:30)' }
     ];
 
+    // إرجاع تاريخ اليوم المرجعي للنظام
     function getTodayIso() {
       try {
         const now = new Date();
@@ -914,7 +1006,7 @@
       {
         id: 'tpl_order_request',
         step: '1. رسالة الحجز للإدارة',
-        body: 'السلام عليكم، طلب حجز صهريج ماء 24 ألف طن (100 ر.س) — جمعية غدق لسقيا الماء\n• رقم الحجز: {رقم_الحجز}\n• الاسم: {العميل}\n• الموقع: {الحي}\n• رابط خرائط جوجل: {رابط_الموقع}\n• التاريخ: {التاريخ}\n• الفترة: {الفترة}\n• الكمية: صهريج ماء 24 ألف طن (100 ر.س)\n• التحويل عبر آيبان جمعية غدق لسقيا الماء:\n  - الراجحي: SA0480000498608010770773\n  - الانماء: SA7305000068206481558000\n• صورة المنزل: {صورة_المنزل}\nمرفق صورة إيصال التحويل وصورة المنزل للتأكيد.'
+        body: 'السلام عليكم، طلب حجز صهريج ماء 24 ألف طن (100 ر.س) — جمعية غدق لسقيا الماء\n• رقم الحجز: {رقم_الحجز}\n• الاسم: {العميل}\n• الموقع: {الحي}\n• رابط خرائط جوجل: {رابط_الموقع}\n• التاريخ: {التاريخ}\n• الفترة: {الفترة}\n• الكمية: صهريج ماء 24 ألف طن (100 ر.س)\n• التحويل عبر آيبان جمعية غدق لسقيا الماء:\n  - الراجحي: SA0480000498608010770773\n  - البلاد: SA7305000068206481558000\n• صورة المنزل: {صورة_المنزل}\nمرفق صورة إيصال التحويل وصورة المنزل للتأكيد.'
       },
       {
         id: 'tpl_confirmed',
@@ -958,7 +1050,9 @@
       }
     ];
 
+    // إنشاء رسم معاينة منزل افتراضي بصيغة SVG Data URI
     function createSampleHouseSvgDataUrl(labelText, accentHex) {
+      const safeLabel = String(labelText || 'صورة المنزل').replace(/[<>&"]/g, '');
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="250" viewBox="0 0 420 250">
         <rect width="420" height="250" fill="#e0f2fe"/>
         <rect x="0" y="198" width="420" height="52" fill="#cbd5e1"/>
@@ -967,7 +1061,7 @@
         <rect x="105" y="116" width="75" height="82" rx="4" fill="#334155"/>
         <rect x="220" y="106" width="95" height="48" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
         <circle cx="315" cy="176" r="14" fill="#0284c7"/>
-        <text x="210" y="36" font-family="Tahoma, Arial" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">${labelText}</text>
+        <text x="210" y="36" font-family="Tahoma, Arial" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">${safeLabel}</text>
       </svg>`;
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
@@ -982,6 +1076,7 @@
       }
     }
 
+    // بيانات ابتدائية واقعية لطلبات الصهاريج
     function buildSeedBookings() {
       const tomorrowIso = getOffsetIsoDate(1);
       return [
@@ -991,7 +1086,7 @@
           phone: '0554128930',
           district: 'حي اليرموك - الزلفي',
           gpsUrl: 'https://maps.google.com/?q=26.298120,44.815420',
-          houseImageUrl: createSampleHouseSvgDataUrl('بوابة فيلا رقم 18 - حي اليرموك بالزلفي', '#d97706'),
+          houseImageUrl: createSampleHouseSvgDataUrl('بوابة فيلا رقم 18 - حي اليرموك', '#d97706'),
           capacity: FIXED_CAPACITY,
           date: TODAY_ISO,
           slotId: 'SLOT-3',
@@ -1017,7 +1112,7 @@
           phone: '0567723419',
           district: 'حي الخالدية - الزلفي',
           gpsUrl: 'https://maps.google.com/?q=26.289400,44.806200',
-          houseImageUrl: createSampleHouseSvgDataUrl('مدخل الخزان الأرضي - حي الخالدية بالزلفي', '#0369a1'),
+          houseImageUrl: createSampleHouseSvgDataUrl('مدخل الخزان - حي الخالدية', '#0369a1'),
           capacity: FIXED_CAPACITY,
           date: TODAY_ISO,
           slotId: 'SLOT-1',
@@ -1044,7 +1139,7 @@
           phone: '0541198273',
           district: 'حي الفاروق - الزلفي',
           gpsUrl: 'https://maps.google.com/?q=26.305100,44.821900',
-          houseImageUrl: createSampleHouseSvgDataUrl('واجهة المنزل الشمالية - حي الفاروق بالزلفي', '#059669'),
+          houseImageUrl: createSampleHouseSvgDataUrl('واجهة المنزل - حي الفاروق', '#059669'),
           capacity: FIXED_CAPACITY,
           date: TODAY_ISO,
           slotId: 'SLOT-2',
@@ -1056,7 +1151,7 @@
           remindedSlotStart: false,
           isRenewal: false,
           receipt: {
-            bank: 'بنك الانماء',
+            bank: 'بنك البلاد',
             senderName: 'خالد محمد المطيري',
             extractedAmount: 100,
             transferDate: `${TODAY_ISO} 08:40`,
@@ -1070,7 +1165,7 @@
           phone: '0503981142',
           district: 'حي الروضة - الزلفي',
           gpsUrl: 'https://maps.google.com/?q=26.292300,44.811500',
-          houseImageUrl: createSampleHouseSvgDataUrl('منزل الزاوية الشرقية - حي الروضة بالزلفي', '#0284c7'),
+          houseImageUrl: createSampleHouseSvgDataUrl('منزل الزاوية - حي الروضة', '#0284c7'),
           capacity: FIXED_CAPACITY,
           date: tomorrowIso,
           slotId: 'SLOT-1',
@@ -1093,7 +1188,7 @@
       ];
     }
 
-    // ==================== STATE VARIABLES ====================
+    // ==================== حالة التطبيق ====================
     let bookings = [];
     let waTemplates = [];
     let appConfig = { driverPhone: OFFICIAL_WA_LOCAL };
@@ -1108,7 +1203,7 @@
     let latestDriverManifestText = '';
     let driverFilterMode = 'date';
 
-    // ==================== STORAGE HELPERS ====================
+    // دوال التخزين المحلي الآمنة
     function safeGetStorage(key) {
       try {
         return window.localStorage ? window.localStorage.getItem(key) : null;
@@ -1174,13 +1269,13 @@
         refreshLiveReceiptCard();
         renderAdminWorkspace();
         renderDriverPage();
-        showToast('تمت إعادة ضبط البيانات التجريبية لجمعية غدق لسقيا الماء بنجاح.', 'success');
+        showToast('تمت إعادة ضبط البيانات التجريبية للصهاريج بنجاح.', 'success');
       } catch (e) {
         showToast('تعذر إعادة الضبط.', 'warning');
       }
     }
 
-    // ==================== MAIN PAGE & TAB NAVIGATION ====================
+    // ==================== التنقل بين الصفحات والتبويبات ====================
     function switchMainPage(page) {
       try {
         const orderPage = document.getElementById('page-order');
@@ -1252,10 +1347,14 @@
             ? 'admin-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white cursor-pointer'
             : 'admin-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer';
         });
+
+        if (tabName === 'reports') {
+          renderDailyTankerReport();
+        }
       } catch (e) {}
     }
 
-    // ==================== 4-SLOT DAILY CAPACITY ENGINE ====================
+    // ==================== محرك السعة اليومية (حد 4 مواعيد) ====================
     function getOccupyingBookingsForDate(dateStr, excludeBookingId = null) {
       return bookings.filter(b =>
         b.date === dateStr &&
@@ -1296,7 +1395,7 @@
       return null;
     }
 
-    // ==================== CUSTOMER ORDER PAGE LOGIC ====================
+    // ==================== منطق صفحة الطلب ====================
     function captureClientGpsLocation() {
       try {
         const districtInput = document.getElementById('order-client-district');
@@ -1437,19 +1536,23 @@
       } catch (e) {}
     }
 
-    // ==================== IMAGE COMPRESSION & HOUSE PHOTO ====================
+    // ==================== ضغط الصور وصورة المنزل ====================
     function compressImageDataUrl(dataUrl, maxWidth = 600, quality = 0.7) {
       return new Promise(resolve => {
         try {
           const img = new Image();
           img.onload = () => {
-            const scale = Math.min(1, maxWidth / img.width);
+            const scale = Math.min(1, maxWidth / (img.width || 600));
             const canvas = document.createElement('canvas');
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
+            canvas.width = Math.max(1, Math.round((img.width || 600) * scale));
+            canvas.height = Math.max(1, Math.round((img.height || 400) * scale));
             const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', quality));
+            if (ctx) {
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            } else {
+              resolve(dataUrl);
+            }
           };
           img.onerror = () => resolve(dataUrl);
           img.src = dataUrl;
@@ -1495,7 +1598,7 @@
       if (badge) badge.textContent = 'جاهز للالتقاط أو الرفع';
     }
 
-    // ==================== IBAN COPY & RECEIPT UPLOAD ====================
+    // ==================== نسخ الآيبان ورفع الإيصال ====================
     function copyIbanValue(ibanStr, labelElementId) {
       try {
         const ta = document.createElement('textarea');
@@ -1554,7 +1657,7 @@
       } catch (e) {}
     }
 
-    // ==================== RENEWAL LOOKUP ====================
+    // ==================== تجديد موعد سابق ====================
     function lookupPreviousBooking() {
       try {
         const lookupInput = document.getElementById('renewal-lookup-input');
@@ -1608,7 +1711,7 @@
       switchClientSubTab('new');
     }
 
-    // ==================== SUBMIT CLIENT ORDER ====================
+    // ==================== حفظ وإرسال طلب الصهريج ====================
     function extractGpsUrlFromDistrict(text) {
       const match = (text || '').match(/https?:\/\/[^\s]+/);
       return match ? match[0] : '';
@@ -1743,7 +1846,7 @@
       showToast('تم نسخ نص رسالة الواتساب.', 'success');
     }
 
-    // ==================== HEADER BADGES & ADMIN DASHBOARD ====================
+    // ==================== شارات الرأس ولوحة الإدارة ====================
     function updateHeaderBadges() {
       try {
         const pendingCount = bookings.filter(b => b.status === 'pending_ocr').length;
@@ -1765,7 +1868,9 @@
         const totalCount = bookings.length;
         const pendingCount = bookings.filter(b => b.status === 'pending_ocr').length;
         const todayOccupied = getOccupyingBookingsForDate(TODAY_ISO).length;
-        const completedCount = bookings.filter(b => b.deliveryStatus === 'delivered').length;
+        const todayRevenue = bookings
+          .filter(b => b.date === TODAY_ISO && b.status !== 'rejected')
+          .reduce((sum, b) => sum + Number(b.amount || FIXED_PRICE_SAR), 0);
 
         const setTxt = (id, val) => {
           const el = document.getElementById(id);
@@ -1776,13 +1881,14 @@
         setTxt('kpi-pending-count', pendingCount);
         setTxt('kpi-today-occupied', `${todayOccupied} / ${DAILY_LIMIT}`);
         setTxt('kpi-today-date', `تاريخ ${TODAY_ISO}`);
-        setTxt('kpi-completed-count', completedCount);
+        setTxt('kpi-today-revenue', `${todayRevenue} ر.س`);
         updateHeaderBadges();
 
         renderAdminOrdersTable();
         renderAdminPlanner();
         renderAdminRemindersTab();
         renderAdminTemplatesEditor();
+        renderDailyTankerReport();
       } catch (e) {}
     }
 
@@ -1796,117 +1902,112 @@
       renderAdminOrdersTable();
     }
 
+    function getOrderStatusBadge(status) {
+      if (status === 'confirmed') {
+        return '<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">مؤكد</span>';
+      }
+      if (status === 'rejected') {
+        return '<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-[11px] font-extrabold">مرفوض</span>';
+      }
+      return '<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-[11px] font-extrabold">بانتظار الاعتماد</span>';
+    }
+
     function renderAdminOrdersTable() {
       const tbody = document.getElementById('admin-orders-tbody');
       if (!tbody) return;
-
       const filtered = bookings.filter(b => adminOrderFilter === 'all' ? true : b.status === adminOrderFilter);
+
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-xs text-slate-400">لا توجد طلبات مطابقة للتصفية الحالية.</td></tr>`;
+        tbody.innerHTML = '<tr><td colspan="7" class="py-8 text-center text-xs text-slate-400">لا توجد طلبات مطابقة للتصفية الحالية</td></tr>';
         return;
       }
 
-      tbody.innerHTML = filtered.map(b => {
-        const statusBadge = b.status === 'confirmed'
-          ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">مؤكد</span>`
-          : b.status === 'rejected'
-            ? `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-[11px] font-extrabold">مرفوض</span>`
-            : `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-[11px] font-extrabold">بانتظار الاعتماد</span>`;
-
-        const bankName = b.receipt ? b.receipt.bank : 'مصرف الراجحي';
-        const amt = b.receipt ? Number(b.receipt.extractedAmount) : b.amount;
-
-        return `
-          <tr class="hover:bg-slate-50/80 transition">
-            <td class="py-3 px-4 font-mono font-extrabold text-slate-900">
-              #${b.id}
-              ${b.isRenewal ? `<span class="block text-[10px] font-sans text-sky-700 font-bold">تجديد موعد</span>` : ''}
-            </td>
-            <td class="py-3 px-4">
-              <div class="font-extrabold text-slate-900">${b.clientName}</div>
-              <div class="text-[11px] text-slate-500">${b.district} • <span dir="ltr" class="font-mono">${b.phone}</span></div>
-            </td>
-            <td class="py-3 px-4">
-              ${b.houseImageUrl
-                ? `<img src="${b.houseImageUrl}" alt="صورة المنزل" onclick="openOcrVerifyModal('${b.id}')" class="w-12 h-12 rounded-xl object-cover border border-amber-300 cursor-pointer bg-slate-100" />`
-                : `<span class="text-[11px] text-slate-400">—</span>`
-              }
-            </td>
-            <td class="py-3 px-4 text-xs">
-              <div class="font-bold text-slate-800">${b.date}</div>
-              <div class="text-[11px] text-sky-800 font-semibold">${b.slotLabel}</div>
-            </td>
-            <td class="py-3 px-4 text-xs">
-              <div class="text-emerald-700 font-extrabold">${amt} ر.س</div>
-              <div class="text-[11px] text-slate-400">${bankName}</div>
-            </td>
-            <td class="py-3 px-4">${statusBadge}</td>
-            <td class="py-3 px-4 text-left">
-              <div class="inline-flex flex-wrap items-center justify-end gap-1.5 text-xs">
-                <button type="button" onclick="openOcrVerifyModal('${b.id}')" class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold cursor-pointer">
-                  معاينة واعتماد
-                </button>
-                <button type="button" onclick="sendSingleOrderToDriver('${b.id}')" class="px-2.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold cursor-pointer">
-                  للمندوب
-                </button>
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join('');
+      tbody.innerHTML = filtered.map(b => `
+        <tr class="hover:bg-slate-50/80 transition">
+          <td class="py-3.5 px-4 font-mono font-extrabold text-slate-900 whitespace-nowrap">#${b.id}</td>
+          <td class="py-3.5 px-4">
+            <div class="font-extrabold text-slate-900">${b.clientName}</div>
+            <div class="text-xs text-slate-500">${b.district} • <span dir="ltr" class="font-mono">${b.phone}</span></div>
+          </td>
+          <td class="py-3.5 px-4">
+            <img
+              src="${b.houseImageUrl || createSampleHouseSvgDataUrl(b.clientName, '#0284c7')}"
+              alt="صورة المنزل"
+              onclick="openFullHousePhotoModal('${b.id}')"
+              class="w-12 h-12 rounded-xl object-cover border border-amber-300 bg-slate-100 cursor-pointer hover:scale-105 transition"
+              title="انقر لتكبير صورة المنزل"
+            />
+          </td>
+          <td class="py-3.5 px-4 whitespace-nowrap">
+            <div class="font-bold text-slate-800 text-xs">${b.date}</div>
+            <div class="text-xs text-sky-700 font-bold">${b.slotLabel}</div>
+          </td>
+          <td class="py-3.5 px-4 whitespace-nowrap">
+            <div class="font-extrabold text-emerald-700 text-xs">${Number(b.amount || FIXED_PRICE_SAR)} ر.س</div>
+            <div class="text-[11px] text-slate-500">${b.receipt?.bank || 'مصرف الراجحي'}</div>
+          </td>
+          <td class="py-3.5 px-4 whitespace-nowrap">${getOrderStatusBadge(b.status)}</td>
+          <td class="py-3.5 px-4 text-left whitespace-nowrap">
+            <div class="inline-flex items-center gap-1.5">
+              <button type="button" onclick="sendSingleOrderToDriver('${b.id}')" class="px-2.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold cursor-pointer">
+                للمندوب
+              </button>
+              <button type="button" onclick="openOcrVerifyModal('${b.id}')" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold cursor-pointer">
+                معاينة واعتماد
+              </button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
     }
 
     function renderAdminPlanner() {
-      const dateInput = document.getElementById('admin-planner-date');
-      const dateStr = (dateInput && dateInput.value) ? dateInput.value : TODAY_ISO;
-      const info = evaluateDayCapacity(dateStr);
-      const badge = document.getElementById('admin-planner-badge');
-      const container = document.getElementById('admin-planner-slots');
+      const dateEl = document.getElementById('admin-planner-date');
+      const badgeEl = document.getElementById('admin-planner-badge');
+      const slotsGrid = document.getElementById('admin-planner-slots');
+      if (!dateEl || !slotsGrid) return;
 
-      if (badge) {
-        badge.textContent = info.isFull
-          ? `مكتمل (4/4) في ${dateStr}`
-          : `متاح ${info.availableCount} من 4 في ${dateStr}`;
+      const dateStr = dateEl.value || TODAY_ISO;
+      const dayInfo = evaluateDayCapacity(dateStr);
+
+      if (badgeEl) {
+        badgeEl.textContent = dayInfo.isFull
+          ? `مكتمل (4 / 4 مواعيد)`
+          : `متاح ${dayInfo.availableCount} من 4 مواعيد`;
       }
-      if (!container) return;
 
-      container.innerHTML = info.slots.map(slot => {
-        if (!slot.booking) {
+      slotsGrid.innerHTML = dayInfo.slots.map(slot => {
+        const b = slot.booking;
+        if (!b) {
           return `
-            <div class="rounded-2xl border border-dashed border-emerald-300 bg-emerald-50/40 p-4 flex flex-col justify-between min-h-[165px] text-xs">
-              <div class="flex items-center justify-between gap-1">
-                <span class="font-extrabold text-slate-800">${slot.label}</span>
-                <span class="px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-[10px]">شاغر</span>
+            <div class="rounded-2xl border border-dashed border-emerald-300 bg-emerald-50/40 p-4 flex flex-col justify-between min-h-[155px]">
+              <div>
+                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">فترة متاحة</span>
+                <h4 class="text-xs font-extrabold text-slate-900 mt-2">${slot.label}</h4>
+                <p class="text-[11px] text-slate-500 mt-1">صهريج 24 ألف طن — 100 ر.س</p>
               </div>
-              <p class="text-slate-500 my-3">متاح لحجز صهريج ماء 24 ألف طن (100 ر.س).</p>
-              <span class="text-[11px] font-bold text-emerald-700">جاهز لاستقبال طلب</span>
+              <span class="text-[11px] text-emerald-700 font-bold pt-3 border-t border-emerald-200/60">جاهزة للحجز</span>
             </div>
           `;
         }
 
-        const b = slot.booking;
         return `
-          <div class="rounded-2xl border border-slate-200 bg-white p-4 flex flex-col justify-between min-h-[165px] text-xs shadow-2xs space-y-2.5">
-            <div class="flex items-center justify-between gap-1">
-              <span class="font-extrabold text-slate-900">${slot.label}</span>
-              <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold ${b.status === 'confirmed' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">
-                ${b.status === 'confirmed' ? 'مؤكد' : 'قيد الاعتماد'}
-              </span>
+          <div class="rounded-2xl border border-sky-200 bg-sky-50/45 p-4 flex flex-col justify-between min-h-[155px] gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-1">
+                <span class="px-2 py-0.5 rounded bg-sky-900 text-white text-[10px] font-extrabold">#${b.id}</span>
+                ${getOrderStatusBadge(b.status)}
+              </div>
+              <h4 class="text-xs font-extrabold text-slate-900 pt-1">${slot.label}</h4>
+              <p class="text-xs font-bold text-slate-800 truncate">${b.clientName}</p>
+              <p class="text-[11px] text-slate-600 truncate">${b.district}</p>
             </div>
-            <div class="space-y-0.5">
-              <p class="font-extrabold text-slate-900 truncate">#${b.id} — ${b.clientName}</p>
-              <p class="text-slate-500 truncate">${b.district}</p>
-              <p dir="ltr" class="font-mono text-[11px] text-slate-600 text-right">${b.phone}</p>
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-1.5 pt-2 border-t border-slate-100 text-[11px]">
-              <button type="button" onclick="sendSingleOrderToDriver('${b.id}')" class="px-2 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold cursor-pointer">
-                إرسال للمندوب
+            <div class="flex items-center justify-between gap-1.5 pt-2 border-t border-sky-200/70 text-[11px]">
+              <button type="button" onclick="sendSingleOrderToDriver('${b.id}')" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold cursor-pointer">
+                للمندوب
               </button>
-              <button type="button" onclick="sendWhatsAppToClient('${b.id}', 'tpl_reminder_slot_start')" class="px-2 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold cursor-pointer">
-                تذكير العميل
-              </button>
-              <button type="button" onclick="cancelBookingByAdmin('${b.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold cursor-pointer">
-                إلغاء
+              <button type="button" onclick="sendWhatsAppToClient('${b.id}', 'tpl_reminder_slot_start')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-sky-900 font-bold cursor-pointer">
+                تذكير الفترة
               </button>
             </div>
           </div>
@@ -1914,59 +2015,47 @@
       }).join('');
     }
 
-    function cancelBookingByAdmin(bookingId) {
-      try {
-        const b = bookings.find(item => item.id === bookingId);
-        if (!b) return;
-        b.status = 'rejected';
-        saveLocalState();
-        renderAdminWorkspace();
-        onOrderDateChanged();
-        showToast(`تم إلغاء الحجز #${b.id} وتحرير الفترة في الجدول اليومي.`, 'warning');
-      } catch (e) {}
-    }
-
-    // ==================== ADMIN REMINDERS TAB ====================
+    // ==================== التذكيرات التلقائية (قبل بيوم وعند بداية الفترة) ====================
     function renderAdminRemindersTab() {
       const tbody = document.getElementById('admin-reminders-tbody');
       if (!tbody) return;
 
-      const activeList = bookings.filter(b => b.status !== 'rejected');
-      if (!activeList.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-xs text-slate-400">لا توجد مواعيد قادمة للتذكير.</td></tr>`;
+      const activeOrders = bookings.filter(b => b.status !== 'rejected');
+      if (!activeOrders.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="py-8 text-center text-xs text-slate-400">لا توجد مواعيد للتذكير حالياً</td></tr>';
         return;
       }
 
-      tbody.innerHTML = activeList.map(b => `
-        <tr class="hover:bg-slate-50">
-          <td class="py-3 px-4 font-mono font-extrabold">#${b.id}</td>
+      tbody.innerHTML = activeOrders.map(b => `
+        <tr class="hover:bg-slate-50/80 transition">
+          <td class="py-3 px-4 font-mono font-extrabold text-slate-900">#${b.id}</td>
           <td class="py-3 px-4">
-            <div class="font-bold text-slate-900">${b.clientName}</div>
+            <div class="font-extrabold text-slate-800">${b.clientName}</div>
             <div dir="ltr" class="font-mono text-[11px] text-slate-500 text-right">${b.phone}</div>
           </td>
           <td class="py-3 px-4">
             <div class="font-bold text-slate-800">${b.date}</div>
-            <div class="text-[11px] text-sky-800">${b.slotLabel}</div>
+            <div class="text-[11px] text-sky-700 font-bold">${b.slotLabel}</div>
           </td>
           <td class="py-3 px-4">
-            <div class="flex flex-wrap gap-1">
-              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${b.remindedDayBefore ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500'}">
-                ${b.remindedDayBefore ? 'قبل بيوم ✓' : 'قبل بيوم: معلق'}
+            <div class="flex flex-wrap gap-1.5 text-[10px] font-extrabold">
+              <span class="px-2 py-0.5 rounded-md ${b.remindedDayBefore ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500'}">
+                قبل بيوم: ${b.remindedDayBefore ? 'تم' : 'لم يُرسل'}
               </span>
-              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${b.remindedSlotStart ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-100 text-slate-500'}">
-                ${b.remindedSlotStart ? 'بداية الفترة ✓' : 'بداية الفترة: معلق'}
+              <span class="px-2 py-0.5 rounded-md ${b.remindedSlotStart ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-100 text-slate-500'}">
+                بداية الفترة: ${b.remindedSlotStart ? 'تم' : 'لم يُرسل'}
               </span>
             </div>
           </td>
           <td class="py-3 px-4 text-left">
-            <div class="inline-flex flex-wrap items-center justify-end gap-1.5">
-              <button type="button" onclick="sendSingleReminderNow('${b.id}', 'day_before')" class="px-2.5 py-1.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold cursor-pointer">
+            <div class="inline-flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="sendSingleReminder('${b.id}', 'day_before')" class="px-2.5 py-1.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold cursor-pointer">
                 تذكير قبل بيوم
               </button>
-              <button type="button" onclick="sendSingleReminderNow('${b.id}', 'slot_start')" class="px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold cursor-pointer">
+              <button type="button" onclick="sendSingleReminder('${b.id}', 'slot_start')" class="px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold cursor-pointer">
                 تذكير بداية الفترة
               </button>
-              <button type="button" onclick="sendDriverAlertNow('${b.id}')" class="px-2.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold cursor-pointer">
+              <button type="button" onclick="sendWhatsAppToClient('${b.id}', 'tpl_driver_alert')" class="px-2.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold cursor-pointer">
                 تنبيه المندوب
               </button>
             </div>
@@ -1975,48 +2064,169 @@
       `).join('');
     }
 
-    function sendSingleReminderNow(bookingId, kind) {
-      try {
-        const b = bookings.find(item => item.id === bookingId);
-        if (!b) return;
-        const templateId = kind === 'day_before' ? 'tpl_reminder_day_before' : 'tpl_reminder_slot_start';
-        if (kind === 'day_before') b.remindedDayBefore = true;
-        if (kind === 'slot_start') b.remindedSlotStart = true;
+    function sendSingleReminder(bookingId, kind) {
+      const b = bookings.find(item => item.id === bookingId);
+      if (!b) return;
+      if (kind === 'day_before') {
+        b.remindedDayBefore = true;
         saveLocalState();
         renderAdminRemindersTab();
-        sendWhatsAppToClient(b.id, templateId);
-        showToast(`تم فتح واتساب لإرسال التذكير للعميل ${b.clientName}.`, 'success');
-      } catch (e) {}
-    }
-
-    function sendDriverAlertNow(bookingId) {
-      try {
-        const b = bookings.find(item => item.id === bookingId);
-        if (!b) return;
-        const msg = renderTemplateText('tpl_driver_alert', b);
-        const driverIntl = formatSaudiIntlPhone(appConfig.driverPhone || OFFICIAL_WA_LOCAL);
-        window.open(`https://wa.me/${driverIntl}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
-        showToast(`تم فتح واتساب لإرسال تنبيه الموعد للمندوب.`, 'success');
-      } catch (e) {}
+        sendWhatsAppToClient(b.id, 'tpl_reminder_day_before');
+        showToast(`تم فتح رسالة تذكير قبل الموعد بيوم للعميل ${b.clientName}.`, 'success');
+      } else {
+        b.remindedSlotStart = true;
+        saveLocalState();
+        renderAdminRemindersTab();
+        sendWhatsAppToClient(b.id, 'tpl_reminder_slot_start');
+        showToast(`تم فتح رسالة تذكير بداية الفترة للعميل ${b.clientName}.`, 'success');
+      }
     }
 
     function runAutomatedRemindersBatch(kind) {
+      const target = bookings.filter(b => b.status === 'confirmed' && b.deliveryStatus !== 'delivered');
+      if (!target.length) {
+        showToast('لا توجد مواعيد مؤكدة بانتظار التذكير حالياً.', 'info');
+        return;
+      }
+      target.forEach(b => {
+        if (kind === 'day_before') b.remindedDayBefore = true;
+        if (kind === 'slot_start') b.remindedSlotStart = true;
+      });
+      saveLocalState();
+      renderAdminRemindersTab();
+      const first = target[0];
+      sendWhatsAppToClient(first.id, kind === 'day_before' ? 'tpl_reminder_day_before' : 'tpl_reminder_slot_start');
+      showToast(`تم تحديث سجل ${target.length} مواعيد وفتح أول رسالة تذكير عبر واتساب.`, 'success');
+    }
+
+    // ==================== التقارير اليومية لصهاريج الخدمات وتصدير Excel ====================
+    function getFilteredTankerReportRows(dateStr, statusFilter = 'all') {
+      const slotOrder = { 'SLOT-1': 1, 'SLOT-2': 2, 'SLOT-3': 3, 'SLOT-4': 4 };
+      return bookings
+        .filter(b => {
+          if (b.date !== dateStr) return false;
+          if (statusFilter === 'active') return b.status === 'confirmed' || b.status === 'pending_ocr';
+          if (statusFilter === 'confirmed') return b.status === 'confirmed';
+          if (statusFilter === 'pending_ocr') return b.status === 'pending_ocr';
+          if (statusFilter === 'delivered') return b.deliveryStatus === 'delivered';
+          return true;
+        })
+        .sort((a, b) => (slotOrder[a.slotId] || 9) - (slotOrder[b.slotId] || 9));
+    }
+
+    function formatTankerCombinedStatus(b) {
+      if (b.deliveryStatus === 'delivered') return 'تم التوصيل والتفريغ';
+      if (b.deliveryStatus === 'on_way') return 'في الطريق للعميل';
+      if (b.status === 'confirmed') return 'مؤكد — بانتظار التوصيل';
+      if (b.status === 'rejected') return 'مرفوض';
+      return 'بانتظار الاعتماد';
+    }
+
+    function renderDailyTankerReport() {
       try {
-        const tomorrowIso = getOffsetIsoDate(1);
-        const targets = bookings.filter(b => {
-          if (b.status === 'rejected') return false;
-          if (kind === 'day_before') return b.date === tomorrowIso || !b.remindedDayBefore;
-          return b.date === TODAY_ISO || !b.remindedSlotStart;
-        });
-        if (!targets.length) {
-          showToast('تم إرسال جميع التذكيرات المستحقة مسبقاً.', 'info');
+        const dateEl = document.getElementById('report-filter-date');
+        const statusEl = document.getElementById('report-filter-status');
+        const dateStr = (dateEl && dateEl.value) ? dateEl.value : TODAY_ISO;
+        const statusFilter = (statusEl && statusEl.value) ? statusEl.value : 'all';
+
+        const rows = getFilteredTankerReportRows(dateStr, statusFilter);
+        const dayCap = evaluateDayCapacity(dateStr);
+        const activeRows = rows.filter(r => r.status !== 'rejected');
+        const deliveredCount = rows.filter(r => r.deliveryStatus === 'delivered').length;
+        const totalTonsThousands = activeRows.length * 24;
+        const totalSar = activeRows.reduce((sum, r) => sum + Number(r.amount || FIXED_PRICE_SAR), 0);
+
+        const setTxt = (id, val) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = val;
+        };
+
+        setTxt('rep-kpi-tanker-slots', `${dayCap.occupiedCount} / ${DAILY_LIMIT}`);
+        setTxt('rep-kpi-total-capacity', `${totalTonsThousands} ألف طن`);
+        setTxt('rep-kpi-delivered-count', deliveredCount);
+        setTxt('rep-kpi-total-sar', `${totalSar} ر.س`);
+
+        const tbody = document.getElementById('admin-reports-tbody');
+        if (!tbody) return;
+
+        if (!rows.length) {
+          tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">لا توجد طلبات صهاريج مسجلة في تاريخ ${dateStr}.</td></tr>`;
           return;
         }
-        sendSingleReminderNow(targets[0].id, kind);
+
+        tbody.innerHTML = rows.map(b => `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="py-3 px-4 font-mono font-extrabold text-slate-900">#${b.id}</td>
+            <td class="py-3 px-4">
+              <div class="font-extrabold text-slate-800">${b.clientName}</div>
+              <div dir="ltr" class="font-mono text-[11px] text-slate-500 text-right">${b.phone}</div>
+            </td>
+            <td class="py-3 px-4 text-slate-700">${b.district}</td>
+            <td class="py-3 px-4 font-bold text-sky-800">${b.slotLabel}</td>
+            <td class="py-3 px-4">
+              <div class="font-bold text-slate-900">${FIXED_CAPACITY}</div>
+              <div class="text-[11px] font-extrabold text-emerald-700">${b.status === 'rejected' ? 0 : Number(b.amount || FIXED_PRICE_SAR)} ر.س</div>
+            </td>
+            <td class="py-3 px-4">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 text-[11px] font-extrabold">${formatTankerCombinedStatus(b)}</span>
+            </td>
+          </tr>
+        `).join('');
       } catch (e) {}
     }
 
-    // ==================== ADMIN TEMPLATES EDITOR (9 TEMPLATES) ====================
+    function exportDailyTankerReportToExcel() {
+      try {
+        const dateEl = document.getElementById('report-filter-date');
+        const statusEl = document.getElementById('report-filter-status');
+        const dateStr = (dateEl && dateEl.value) ? dateEl.value : TODAY_ISO;
+        const statusFilter = (statusEl && statusEl.value) ? statusEl.value : 'all';
+        const rows = getFilteredTankerReportRows(dateStr, statusFilter);
+
+        const excelRows = rows.map((b, idx) => ({
+          'م': idx + 1,
+          'رقم الحجز': `#${b.id}`,
+          'التاريخ': b.date,
+          'الفترة الزمنية': b.slotLabel,
+          'اسم العميل': b.clientName,
+          'رقم الجوال': b.phone,
+          'الموقع / الحي': b.district,
+          'رابط GPS': b.gpsUrl || extractGpsUrlFromDistrict(b.district) || '',
+          'السعة': b.capacity || FIXED_CAPACITY,
+          'المبلغ (ر.س)': b.status === 'rejected' ? 0 : Number(b.amount || FIXED_PRICE_SAR),
+          'الحالة': formatTankerCombinedStatus(b)
+        }));
+
+        if (typeof XLSX !== 'undefined' && XLSX && XLSX.utils) {
+          const ws = XLSX.utils.json_to_sheet(excelRows);
+          const wb = XLSX.utils.book_new();
+          XLSX.utils.book_append_sheet(wb, ws, 'تقرير الصهاريج اليومي');
+          XLSX.writeFile(wb, `Ghadaq_Tankers_Report_${dateStr}.xlsx`);
+          showToast(`تم تصدير تقرير الصهاريج اليومي ليوم ${dateStr} بصيغة Excel (.xlsx).`, 'success');
+          return;
+        }
+
+        const headers = ['م', 'رقم الحجز', 'التاريخ', 'الفترة الزمنية', 'اسم العميل', 'رقم الجوال', 'الموقع / الحي', 'رابط GPS', 'السعة', 'المبلغ (ر.س)', 'الحالة'];
+        const csvLines = [
+          headers.join(','),
+          ...excelRows.map(obj => headers.map(h => `"${String(obj[h] ?? '').replace(/"/g, '""')}"`).join(','))
+        ];
+        const blob = new Blob(['\uFEFF' + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Ghadaq_Tankers_Report_${dateStr}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`تم تصدير تقرير الصهاريج اليومي ليوم ${dateStr} بنجاح.`, 'success');
+      } catch (e) {
+        showToast('تعذر تصدير التقرير، يرجى المحاولة مرة أخرى.', 'warning');
+      }
+    }
+
+    // ==================== محرر قوالب الواتساب ====================
     function renderAdminTemplatesEditor() {
       const grid = document.getElementById('admin-wa-templates-grid');
       if (!grid) return;
@@ -2062,7 +2272,7 @@
       showToast('تمت استعادة النصوص الافتراضية لجمعية غدق لسقيا الماء.', 'info');
     }
 
-    // ==================== DRIVER FIELD PAGE (ONE-TAP ON THE WAY) ====================
+    // ==================== صفحة المندوب الميدانية ====================
     function setDriverFilterMode(mode) {
       driverFilterMode = mode;
       const btnDate = document.getElementById('btn-driver-mode-date');
@@ -2227,7 +2437,7 @@
                       : 'bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-2xs'
                   }"
                 >
-                  <span>${isOnWay ? 'إعادة إرسال: أنا بالطريق' : 'أنا بالطريق الآن (واتساب)'}</span>
+                  <span>${isOnWay ? 'إعادة إرسال: أنا بالطريق' : 'بالطريق للعميل (واتساب)'}</span>
                 </button>
 
                 <button
@@ -2307,7 +2517,7 @@
       if (modal) modal.classList.add('hidden');
     }
 
-    // ==================== DRIVER DISPATCH MODAL ====================
+    // ==================== نافذة إرسال الطلبات اليومية للمندوب ====================
     function openDriverDispatchModal() {
       try {
         const dateInput = document.getElementById('driver-modal-date');
@@ -2480,7 +2690,7 @@
       showToast('تم نسخ كشف طلبات المندوب اليومي.', 'success');
     }
 
-    // ==================== OCR & APPROVAL MODAL ====================
+    // ==================== نافذة معاينة الإيصال وصورة المنزل واعتماد الحجز ====================
     function openOcrVerifyModal(bookingId) {
       try {
         const b = bookings.find(item => item.id === bookingId);
@@ -2530,7 +2740,7 @@
       if (modal) modal.classList.add('hidden');
     }
 
-    function approveBookingWithCalendarAndWa() {
+    function approveBookingWithWa() {
       try {
         const b = bookings.find(item => item.id === modalBookingId);
         if (!b) return;
@@ -2562,7 +2772,7 @@
       } catch (e) {}
     }
 
-    // ==================== WHATSAPP HELPERS ====================
+    // ==================== أدوات الواتساب ====================
     function formatSaudiIntlPhone(rawPhone) {
       const digits = (rawPhone || '').replace(/\D/g, '');
       if (digits.startsWith('966')) return digits;
@@ -2598,7 +2808,7 @@
       } catch (e) {}
     }
 
-    // ==================== TOAST NOTIFICATIONS ====================
+    // ==================== الإشعارات ====================
     function showToast(message, tone = 'info') {
       try {
         const host = document.getElementById('toast-host');
@@ -2620,16 +2830,18 @@
       } catch (e) {}
     }
 
-    // ==================== INITIALIZATION ====================
+    // ==================== بدء التشغيل ====================
     document.addEventListener('DOMContentLoaded', () => {
       try {
         loadLocalState();
         const orderDateEl = document.getElementById('order-date-input');
         const adminDateEl = document.getElementById('admin-planner-date');
         const driverDateEl = document.getElementById('driver-page-date');
+        const reportDateEl = document.getElementById('report-filter-date');
         if (orderDateEl) orderDateEl.value = TODAY_ISO;
         if (adminDateEl) adminDateEl.value = TODAY_ISO;
         if (driverDateEl) driverDateEl.value = TODAY_ISO;
+        if (reportDateEl) reportDateEl.value = TODAY_ISO;
 
         onOrderDateChanged();
         refreshLiveReceiptCard();
